@@ -19,22 +19,21 @@
         /* 弹窗的气泡样式 */
         .bubble {
             position: absolute;
-            background-color: #fff;
-            padding: 12px 20px;
-            border-radius: 20px; /* 圆角 */
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            font-size: 16px;
+            padding: 10px 18px; 
+            border-radius: 8px; 
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.15);
+            font-size: 15px;
             font-weight: bold;
             color: #333;
-            opacity: 0; /* 初始透明 */
-            transform: scale(0.5); /* 初始缩小 */
-            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-            pointer-events: none; /* 点击穿透，防止挡住操作 */
-            white-space: nowrap; /* 不换行 */
-            z-index: 100;
+            opacity: 0;
+            transform: scale(0.5);
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            pointer-events: none;
+            white-space: nowrap;
+            z-index: 10;
+            border: 1px solid rgba(0,0,0,0.02);
         }
 
-        /* 弹出的动画 */
         @keyframes popIn {
             to {
                 opacity: 1;
@@ -42,7 +41,6 @@
             }
         }
 
-        /* 背景中心稍微有点装饰，模仿视频 */
         .center-text {
             position: absolute;
             top: 50%;
@@ -59,74 +57,94 @@
     <div class="center-text">❤</div>
 
     <script>
-        // 这里是你想对朋友说的文案，可以自由修改
+        // --- 扩充后的超大文案库 (100+条) ---
         const messages = [
-            "早安，开启美好一天！",
-            "多喝热水哦~",
-            "照顾好自己",
-            "别熬夜",
-            "你要天天开心呀~",
-            "好好爱自己",
-            "保持好心情",
-            "想吃什么就去吃",
-            "你值得被世界温柔以待",
-            "出门带伞，别淋雨",
-            "记得按时吃饭",
-            "你的努力我都看见了",
-            "加油！",
-            "不管发生什么，我都在",
-            "emo了就睡一觉",
-            "做个好梦",
-            "天冷了多穿衣",
-            "你是最棒的！"
+            // 日常关怀
+            "早安，开启美好一天！", "记得按时吃饭", "多喝热水哦~", "别熬夜", "早点休息",
+            "照顾好自己", "天冷了多穿衣", "出门带伞，别淋雨", "多吃水果", "不要空腹喝咖啡",
+            "穿舒服的鞋，不累脚", "买杯热饮暖暖手", "如果不开心就睡一觉", "头发吹干再睡",
+            "今天也要加油哦", "记得要开心", "好好睡觉", "午餐要吃热的", "多喝牛奶",
+
+            // 情绪价值 & 鼓励
+            "你的努力我都看见了", "别否定自己", "你值得被世界温柔以待", "别给自己压力",
+            "慢慢做，不着急", "没做好也没关系", "下次再试", "你已经很棒了", "别纠结过去",
+            "一切都会好起来的", "允许自己偶尔emo", "想哭就哭出来", "累了就休息",
+            "不用刻意迎合", "做你自己", "你比想象中更优秀", "所有烦恼都走开",
+            "愿你拥有好运气", "没什么大不了的", "把心情熨平", "拒绝精神内耗",
+
+            // 陪伴 & 暖心
+            "我在你这边", "不管发生什么，我都在", "随时可以找我", "想听你碎碎念",
+            "有没有人对你温柔", "想给你个拥抱", "难过的时候抱抱自己", "别一个人硬撑",
+            "你的身后有我", "受委屈了跟我说", "做你坚强的后盾", "永远偏向你",
+            "想把最好的给你", "我的快乐分你一半", "看到消息记得回", "只要你需要",
+            
+            // 视频风格 & 浪漫小句
+            "你是最可爱的", "想见你", "和喜欢的人聊聊", "今天多些快乐", "抬头见喜",
+            "万事胜意", "平安喜乐", "保持热爱", "奔赴山海", "日子甜甜",
+            "好运连连", "所有的温柔都给你", "愿你梦里有星光", "生活明朗", "万物可爱",
+            "做个好梦", "晚安，好梦", "愿你常感温暖", "等待不被辜负", "付出有结果",
+            "路过风景能心动", "去做喜欢的小事", "发现生活小美好", "每刻都有意义",
+            "不开心就跟我说", "你是限量版的", "独一无二的你", "要天天开心呀~",
+            
+            // 补充短句（用于填补空隙）
+            "加油！", "冲鸭！", "抱抱", "摸摸头", "嘻嘻", "哈哈哈", "❤", 
+            "biu~", "一定要幸福", "爱自己", "慢慢来", "好心情", "深呼吸",
+            "即使是废话我也爱听", "想带你去吃好吃的", "冬天睡前泡泡脚", "别感冒了",
+            "心情要美美哒", "你是我的小确幸", "美好如期而至"
         ];
 
-        // 柔和的马卡龙背景色列表
+        // 视频同款暖色系 (黄、粉、橙、浅紫)
         const bgColors = [
-            "#FFD1DC", "#FFDFD3", "#FFFFD1", "#E0F9B5", 
-            "#A5DEE5", "#E0BBE4", "#FEC8D8", "#D291BC"
+            "#FFE082", "#FFD54F", "#FFCC80", "#FFAB91", 
+            "#F48FB1", "#CE93D8", "#81D4FA", "#FFF59D", 
+            "#E6EE9C", "#FFCCBC", "#F8BBD0", "#E1BEE7"
         ];
 
         let index = 0;
+        let layer = 10; 
 
         function createBubble() {
-            if (index >= messages.length) {
-                // 如果想循环播放，把下面这行注释取消掉
-                // index = 0; 
-                return; 
-            }
-
             const bubble = document.createElement('div');
             bubble.classList.add('bubble');
+            
+            // 随机打乱文案顺序取值，或者按顺序取值
+            // 这里按顺序取，保证每句都能看到
             bubble.innerText = messages[index];
             
-            // 随机背景色
-            const randomColor = bgColors[Math.floor(Math.random() * bgColors.length)];
-            bubble.style.backgroundColor = randomColor;
+            bubble.style.backgroundColor = bgColors[Math.floor(Math.random() * bgColors.length)];
 
-            // 随机位置 (避开最边缘，防止显示不全)
-            // 手机屏幕宽度较小，设置范围在 5% 到 60% 之间比较安全
-            const x = Math.random() * 80 + 5; // Left: 5% - 85%
-            const y = Math.random() * 80 + 10; // Top: 10% - 90%
+            // 范围扩大，允许气泡稍微超出屏幕边缘，制造“满出来”的感觉
+            // Left: -5% 到 85%
+            const x = Math.random() * 90 - 5; 
+            // Top: 5% 到 95%
+            const y = Math.random() * 90 + 2; 
             
             bubble.style.left = x + '%';
             bubble.style.top = y + '%';
 
+            // 随机大小
+            const scale = 0.8 + Math.random() * 0.4;
+            bubble.style.fontSize = (15 * scale) + 'px';
+
+            layer++;
+            bubble.style.zIndex = layer;
+
             document.body.appendChild(bubble);
 
             index++;
-            
-            // 自动清理：如果屏幕上太多了，可以设置消失，这里暂不消失，保留满屏效果
-            // setTimeout(() => { bubble.remove(); }, 4000); 
+            if (index >= messages.length) {
+                index = 0;
+            }
+
+            // 增加屏幕上允许存在的最大气泡数，让屏幕更拥挤
+            if (layer > 200) {
+                 const oldBubble = document.querySelector('.bubble');
+                 if(oldBubble) oldBubble.remove();
+            }
         }
 
-        // 开始生成气泡，每400毫秒出现一个
-        let interval = setInterval(() => {
-            createBubble();
-            if (index >= messages.length) {
-                clearInterval(interval);
-            }
-        }, 400);
+        // 速度设置：80毫秒一个（非常快！）
+        setInterval(createBubble, 80);
 
     </script>
 </body>
